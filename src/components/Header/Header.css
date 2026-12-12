@@ -1,0 +1,17 @@
+/* src/components/Header/Header.css */
+.app-header {
+  display: flex;
+  align-items: center;
+  padding: 0.95rem 2rem;
+  background-color: #0057c2;
+  color: #ffffff;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}

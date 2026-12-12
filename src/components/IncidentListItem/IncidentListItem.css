@@ -1,0 +1,78 @@
+.incident-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.15rem;
+  background-color: #ffffff;
+  border: 1px solid #dce3ed;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.incident-card-left {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  min-width: 0;
+}
+
+.incident-id-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  background-color: #dbeafe;
+  color: #1d4ed8;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.incident-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #0f172a;
+}
+
+.incident-meta {
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #64748b;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+
+.status-open {
+  background-color: #c7e0fc;
+  color: #1558b0;
+}
+
+.status-investigating {
+  background-color: #fae19d;
+  color: #8a5300;
+}
+
+.status-resolved {
+  background-color: #bbf3c2;
+  color: #1b6b27;
+}
