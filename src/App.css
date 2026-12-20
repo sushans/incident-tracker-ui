@@ -84,12 +84,6 @@ body {
   box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
 }
 
-.filter-buttons {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 1.15rem;
-}
 
 .filter-btn {
   padding: 0.45rem 1.15rem;
@@ -101,19 +95,5 @@ body {
   background-color: #ffffff;
   color: #0f172a;
   border: 1px solid #cbd5e1;
-}
-
-.filter-btn:hover {
-  background-color: #f8fafc;
-}
-
-.filter-btn--active {
-  background-color: #0066e6;
-  color: #ffffff;
-  border-color: #0066e6;
-}
-
-.filter-btn--active:hover {
-  background-color: #0057c2;
 }
 
