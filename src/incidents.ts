@@ -1,14 +1,19 @@
 export type Status = 'open'| 'investigating'| 'resolved'
 
 export type Incident = {
-    id: number,
+    id?: number,
     title: string,
-    status: Status
+    status?: Status
 }
 
 
 export function filterIncidentsByStatus(incidents:Incident[], status: Status): Incident[] {
     return incidents.filter((Incident: Incident) => Incident.status === status );
+}
+
+export function addIncident (newIncident: Incident) {
+    const id = Incidents.length + 1;
+    Incidents.push({ ...newIncident, status: 'open', id});
 }
 
 export const Incidents: Array<Incident> = [

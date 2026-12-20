@@ -1,43 +1,49 @@
 import { useState } from "react";
-import { Incidents, filterIncidentsByStatus } from "./incidents";
+import { Incidents, type Incident } from "./incidents";
 import "./App.css";
 import Header from "./components/Header/Header";
-import IncidentListItem  from "./components/IncidentListItem/IncidentListItem";
-
+import FilterButton from "./components/FilterButton/FilterButton";
+import AddNewIncident from "./components/AddNewIncident/AddNewIncident";
+import IncidentList from "./components/IncidentList/IncidentList";
+import useIncidentFilter from "./Hooks/useIncidentFilter";
 
 export function App() {
-  const [selectedStatus, updateStatus] = useState<string>('All');
-  let incidentsToDisplay = Incidents;
+ const [currentIncidents, setIncidents] = useState<Incident[]>(Incidents)
+ const { currentFilter, displayIncidents, updateIncidentFilter } = useIncidentFilter(currentIncidents, 'all');
 
-  if (selectedStatus === 'Open') {
-    incidentsToDisplay = filterIncidentsByStatus(Incidents, 'open');
-  }
+ function handleAddIncident(title: string) {
+    const id = currentIncidents.length + 1;
+    setIncidents((previous => [
+      ...previous,
+      { id, title, status: 'open'}
+    ]))
 
-  return (
+ }
+  
+ return (
     <div className="app">
       <Header/>
       <main className="app-main">
+        <AddNewIncident onAddIncident={handleAddIncident} />
         <section aria-labelledby="incident-list-heading">
           <div className="list-header">
             <h2 id="incident-list-heading">Incident List</h2>
-            <span className="count-badge">{Incidents.length} incidents</span>
+            <span className="count-badge">{currentIncidents.length} incidents</span>
           </div>
           <div className="filter-buttons">
-            <button onClick={() => updateStatus('All')} className={`filter-btn ${ selectedStatus === 'All' ? "filter-btn--active" : ""}`}>All</button>
-            <button onClick={() => updateStatus('Open')} className={`filter-btn ${selectedStatus === 'Open'? "filter-btn--active" : "" }`}>Open</button>
+             <FilterButton
+                text="All"
+                isSelected={currentFilter === 'all'}
+                updateFilter={() => updateIncidentFilter("all")}
+             />
+             <FilterButton
+                text="Open"
+                isSelected= {currentFilter=== 'open'}
+                updateFilter={() => updateIncidentFilter("open")}
+             /> 
           </div>
 
-          <ul className="incident-list">
-            {incidentsToDisplay.map((item) => (
-              <li key={item.id}>
-                <IncidentListItem
-                  id={item.id}
-                  title={item.title}
-                  status={item.status}
-                />
-              </li>
-            ))}
-          </ul>
+          <IncidentList Incidents={displayIncidents} />
         </section>
       </main>
     </div>
