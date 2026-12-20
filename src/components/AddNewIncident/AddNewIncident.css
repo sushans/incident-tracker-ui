@@ -74,3 +74,21 @@
     width: 100%;
   }
 }
+
+.add-incident-input--error {
+  border-color: #d92d20;
+  background-color: #fef3f2;
+  outline-color: #d92d20;
+}
+
+.add-incident-input--error:focus {
+  border-color: #b42318;
+  box-shadow: 0 0 0 3px rgba(217, 45, 32, 0.16);
+}
+
+.add-incident-error {
+  margin: 0.35rem 0 0;
+  color: #b42318;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}

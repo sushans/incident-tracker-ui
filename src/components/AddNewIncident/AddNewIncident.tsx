@@ -1,11 +1,16 @@
 import './AddNewIncident.css';
-import type { SyntheticEvent } from "react";
+import { useState, type SyntheticEvent } from "react";
 
 type AddNewIncidentProps = {
   onAddIncident: (title: string) => void;
 };
 
 export default function AddNewIncident({ onAddIncident} : AddNewIncidentProps) {
+    const [formErrors, setFormErrors] = useState({
+        title: false
+
+    });
+
 
     function handleSubmission(event: SyntheticEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -13,13 +18,30 @@ export default function AddNewIncident({ onAddIncident} : AddNewIncidentProps) {
         const formData = new FormData(form);
         const rawTitle = formData.get("title");
         const title = typeof rawTitle === "string" ? rawTitle.trim() : "";
-        if (!title) return;
+        if (!title) {
+            setFormErrors((previous) => ({
+                ...previous,
+                title: true
+
+            }));
+            return;
+        } 
 
         onAddIncident(title);
+        setFormErrors({ title: false });
         form.reset();
       
     }
 
+    function handleTitleFocus(element: string) {
+        setFormErrors((previous) => ({
+            ...previous,
+            [element]: false
+
+        }))
+
+    }
+    
 
     return (
         <section className="new-incident-card" aria-labelledby="new-incident-heading">
@@ -33,7 +55,15 @@ export default function AddNewIncident({ onAddIncident} : AddNewIncidentProps) {
             className="add-incident-input"
             placeholder="e.g. Printer offline"
             required
+            aria-invalid={formErrors.title}
+            aria-describedby={formErrors.title ? "incident-title-error" : undefined}
+            onFocus={() => handleTitleFocus('title')}
             />
+            {formErrors.title && (
+            <p id="incident-title-error" className="add-incident-error" role="alert">
+                Enter an incident title
+            </p>
+            )}
             <button type="submit" className="add-incident-btn">Add incident</button>
         </form>
         </section>
