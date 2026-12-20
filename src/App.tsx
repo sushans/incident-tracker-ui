@@ -28,7 +28,7 @@ export function App() {
         <section aria-labelledby="incident-list-heading">
           <div className="list-header">
             <h2 id="incident-list-heading">Incident List</h2>
-            <span className="count-badge">{Incidents.length} incidents</span>
+            <span className="count-badge">{currentIncidents.length} incidents</span>
           </div>
           <div className="filter-buttons">
              <FilterButton
