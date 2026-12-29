@@ -11,17 +11,17 @@ export function App() {
 
    let initIncidentStore: Array<Incident> = [
    {
-        id: 1,
+        id: 'indddddddd',
         title: 'Melb Cup Incident1',
         status: 'open'
     },
     {
-        id: 2,
+        id: 'ddsswwwwwww',
         title: 'Cup day Incident2',
         status: 'investigating'
     },
     {
-        id: 3,
+        id: 'ddddddssssss',
         title: 'Runawya Bride',
         status: 'resolved'
     }
