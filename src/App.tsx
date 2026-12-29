@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { type Incident, addIncident, getIncidentsList } from "./incidents";
+import { type Incident, addIncident } from "./incidents";
 import "./App.css";
 import Header from "./components/Header/Header";
 import FilterButton from "./components/FilterButton/FilterButton";
@@ -32,7 +32,7 @@ export function App() {
   let totalNumberIncidents = incidentsToDisplay.length;
 
   const [currentFilter, setCurrentIncidentFilter] = useState<displayFilters>('all');
-  const [currentIncidents, setIncidents] = useState<Incident[]>(incidentsToDisplay);
+  const [currentIncidents, setIncidents] = useState<Incident[]>(initIncidentStore);
  
 
   function updateIncidentFilter (filterType: displayFilters) {
@@ -44,8 +44,11 @@ export function App() {
 
 
  function handleAddIncident(title: string) {
+    const id = crypto.randomUUID();
     initIncidentStore = addIncident({
+      id,
       title,
+      status:'open'
     }, initIncidentStore);
     incidentsToDisplay = applyDisplayFilter(initIncidentStore);
     setCurrentIncidentFilter('all');

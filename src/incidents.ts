@@ -1,25 +1,25 @@
 export type Status = 'open'| 'investigating'| 'resolved'
 
 export type Incident = {
-    id?: number,
+    id: string,
     title: string,
-    status?: Status
+    status: Status
 }
 
 
 let Incidents: Incident[] = [
      {
-        id: 1,
+        id: 'sssss',
         title: 'Melb Cup Incident1',
         status: 'open'
     },
     {
-        id: 2,
+        id: 'ssssq22',
         title: 'Cup day Incident2',
         status: 'investigating'
     },
     {
-        id: 3,
+        id: 'gggggggsss',
         title: 'Runawya Bride',
         status: 'resolved'
     }
@@ -42,10 +42,9 @@ export function filterIncidentsByStatus(incidents:Incident[], status: Status): I
  * @param newIncident 
  */
 export function addIncident (newIncident: Incident, currentIncidents: Incident[]) : Incident[] {
-    const id = Incidents.length + 1;
     return [
         ...currentIncidents,
-        { id, status: 'open', ...newIncident}
+        {...newIncident}
     ];
 }
 
