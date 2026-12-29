@@ -30,8 +30,6 @@ export function App() {
 
   const [currentFilter, setCurrentIncidentFilter] = useState<displayFilters>('all');
   const [currentIncidents, setIncidents] = useState<Incident[]>(initIncidentStore);
-
-  let incidentsToDisplay = applyDisplayFilter(initIncidentStore);
   let totalNumberIncidents = currentIncidents.length;
 
  
@@ -39,9 +37,7 @@ export function App() {
 
   function updateIncidentFilter (filterType: displayFilters) {
     setCurrentIncidentFilter(filterType)
-    incidentsToDisplay = applyDisplayFilter(currentIncidents, filterType);
-    setIncidents(incidentsToDisplay);
-    
+   
   }
 
 
@@ -79,7 +75,7 @@ export function App() {
              /> 
           </div>
 
-          <IncidentList Incidents={currentIncidents} />
+          <IncidentList Incidents={applyDisplayFilter(currentIncidents, currentFilter)} />
         </section>
       </main>
     </div>
