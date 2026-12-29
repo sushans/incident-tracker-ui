@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Incidents, type Incident } from "./incidents";
+import { type Incident, addIncident, getIncidentsList } from "./incidents";
 import "./App.css";
 import Header from "./components/Header/Header";
 import FilterButton from "./components/FilterButton/FilterButton";
@@ -9,26 +9,47 @@ import { applyDisplayFilter, type displayFilters } from "./Utils/incident-utils"
 
 export function App() {
 
-  const defaultFilter = 'all';
-  const totalNumberIncidents = Incidents.length;
+   let initIncidentStore: Array<Incident> = [
+   {
+        id: 1,
+        title: 'Melb Cup Incident1',
+        status: 'open'
+    },
+    {
+        id: 2,
+        title: 'Cup day Incident2',
+        status: 'investigating'
+    },
+    {
+        id: 3,
+        title: 'Runawya Bride',
+        status: 'resolved'
+    }
 
-  const [currentFilter, setCurrentIncidentFilter] = useState<displayFilters>(defaultFilter);
+  ];
 
-  const incidentsToDisplay = applyDisplayFilter(Incidents, currentFilter)
+  let incidentsToDisplay = applyDisplayFilter(initIncidentStore);
+  let totalNumberIncidents = incidentsToDisplay.length;
+
+  const [currentFilter, setCurrentIncidentFilter] = useState<displayFilters>('all');
   const [currentIncidents, setIncidents] = useState<Incident[]>(incidentsToDisplay);
  
 
   function updateIncidentFilter (filterType: displayFilters) {
     setCurrentIncidentFilter(filterType)
+    incidentsToDisplay = applyDisplayFilter(initIncidentStore, filterType);
+    setIncidents(incidentsToDisplay);
+    
   }
 
 
  function handleAddIncident(title: string) {
-    const id = currentIncidents.length + 1;
-    setIncidents((previous => [
-      ...previous,
-      { id, title, status: 'open'}
-    ]))
+    initIncidentStore = addIncident({
+      title,
+    }, initIncidentStore);
+    incidentsToDisplay = applyDisplayFilter(initIncidentStore);
+    setCurrentIncidentFilter('all');
+    setIncidents(incidentsToDisplay);
 
  }
   
@@ -55,7 +76,7 @@ export function App() {
              /> 
           </div>
 
-          <IncidentList Incidents={incidentsToDisplay} />
+          <IncidentList Incidents={currentIncidents} />
         </section>
       </main>
     </div>

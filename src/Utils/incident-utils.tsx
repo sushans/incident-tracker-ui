@@ -10,7 +10,7 @@ export type displayFilters = 'all'| Status;
  * @param status 
  * @returns Incident[]
  */
-export function applyDisplayFilter (incidents: Incident[], status: displayFilters) : Incident [] {
+export function applyDisplayFilter (incidents: Incident[], status: displayFilters = 'all') : Incident [] {
     if (status === 'all') {
         return incidents;
     }
