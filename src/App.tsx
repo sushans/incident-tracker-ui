@@ -9,7 +9,7 @@ import { applyDisplayFilter, type displayFilters } from "./Utils/incident-utils"
 
 export function App() {
 
-   let initIncidentStore: Array<Incident> = [
+   const initIncidentStore: Array<Incident> = [
    {
         id: 'indddddddd',
         title: 'Melb Cup Incident1',
@@ -30,7 +30,7 @@ export function App() {
 
   const [currentFilter, setCurrentIncidentFilter] = useState<displayFilters>('all');
   const [currentIncidents, setIncidents] = useState<Incident[]>(initIncidentStore);
-  let totalNumberIncidents = currentIncidents.length;
+  const  totalNumberIncidents = currentIncidents.length;
 
  
  
