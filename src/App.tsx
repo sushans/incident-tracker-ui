@@ -28,11 +28,13 @@ export function App() {
 
   ];
 
-  let incidentsToDisplay = applyDisplayFilter(initIncidentStore);
-  let totalNumberIncidents = incidentsToDisplay.length;
-
   const [currentFilter, setCurrentIncidentFilter] = useState<displayFilters>('all');
   const [currentIncidents, setIncidents] = useState<Incident[]>(initIncidentStore);
+
+  let incidentsToDisplay = applyDisplayFilter(initIncidentStore);
+  let totalNumberIncidents = currentIncidents.length;
+
+ 
  
 
   function updateIncidentFilter (filterType: displayFilters) {
@@ -50,7 +52,7 @@ export function App() {
       id,
       title,
       status:'open'
-    }, initIncidentStore));
+    }, currentIncidents));
 
  }
   
