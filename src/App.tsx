@@ -37,7 +37,7 @@ export function App() {
 
   function updateIncidentFilter (filterType: displayFilters) {
     setCurrentIncidentFilter(filterType)
-    incidentsToDisplay = applyDisplayFilter(initIncidentStore, filterType);
+    incidentsToDisplay = applyDisplayFilter(currentIncidents, filterType);
     setIncidents(incidentsToDisplay);
     
   }
@@ -45,14 +45,12 @@ export function App() {
 
  function handleAddIncident(title: string) {
     const id = crypto.randomUUID();
-    initIncidentStore = addIncident({
+    setCurrentIncidentFilter('all');
+    setIncidents(addIncident({
       id,
       title,
       status:'open'
-    }, initIncidentStore);
-    incidentsToDisplay = applyDisplayFilter(initIncidentStore);
-    setCurrentIncidentFilter('all');
-    setIncidents(incidentsToDisplay);
+    }, initIncidentStore));
 
  }
   

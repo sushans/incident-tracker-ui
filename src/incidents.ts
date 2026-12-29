@@ -7,23 +7,7 @@ export type Incident = {
 }
 
 
-let Incidents: Incident[] = [
-     {
-        id: 'sssss',
-        title: 'Melb Cup Incident1',
-        status: 'open'
-    },
-    {
-        id: 'ssssq22',
-        title: 'Cup day Incident2',
-        status: 'investigating'
-    },
-    {
-        id: 'gggggggsss',
-        title: 'Runawya Bride',
-        status: 'resolved'
-    }
-];
+
 
 
 
@@ -48,15 +32,7 @@ export function addIncident (newIncident: Incident, currentIncidents: Incident[]
     ];
 }
 
-/**
- * 
- * @param signal 
- * @returns 
- */
-export function getIncidentsList () : Incident []{
-    return Incidents;
-        
-}
+
 
 
 
