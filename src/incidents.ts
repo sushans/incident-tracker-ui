@@ -1,37 +1,42 @@
 export type Status = 'open'| 'investigating'| 'resolved'
 
 export type Incident = {
-    id?: number,
+    id: string,
     title: string,
-    status?: Status
+    status: Status
 }
 
 
+
+
+
+
+/**
+ * 
+ * @param incidents 
+ * @param status 
+ * @returns 
+ */
 export function filterIncidentsByStatus(incidents:Incident[], status: Status): Incident[] {
     return incidents.filter((Incident: Incident) => Incident.status === status );
 }
 
-export function addIncident (newIncident: Incident) {
-    const id = Incidents.length + 1;
-    Incidents.push({ ...newIncident, status: 'open', id});
+/**
+ * 
+ * @param newIncident 
+ */
+export function addIncident (newIncident: Incident, currentIncidents: Incident[]) : Incident[] {
+    return [
+        ...currentIncidents,
+        {...newIncident}
+    ];
 }
 
-export const Incidents: Array<Incident> = [
-    {
-        id: 1,
-        title: 'Melb Cup Incident1',
-        status: 'open'
-    },
-    {
-        id: 2,
-        title: 'Cup day Incident2',
-        status: 'investigating'
-    },
-    {
-        id: 3,
-        title: 'Runawya Bride',
-        status: 'resolved'
-    }
 
-];
+
+
+
+
+
+
 

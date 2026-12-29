@@ -18,18 +18,11 @@
 }
 
 .incident-id-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 2.25rem;
+  min-width: 3.25rem;
+  width: auto;
   height: 2.25rem;
-  border-radius: 9999px;
-  background-color: #dbeafe;
-  color: #1d4ed8;
-  font-size: 0.95rem;
-  font-weight: 700;
-  line-height: 1;
+  padding: 0 0.5rem;
+  border-radius: 8px;
 }
 
 .incident-title {

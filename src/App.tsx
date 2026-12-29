@@ -1,22 +1,54 @@
 import { useState } from "react";
-import { Incidents, type Incident } from "./incidents";
+import { type Incident, addIncident } from "./incidents";
 import "./App.css";
 import Header from "./components/Header/Header";
 import FilterButton from "./components/FilterButton/FilterButton";
 import AddNewIncident from "./components/AddNewIncident/AddNewIncident";
 import IncidentList from "./components/IncidentList/IncidentList";
-import useIncidentFilter from "./Hooks/useIncidentFilter";
+import { applyDisplayFilter, type displayFilters } from "./Utils/incident-utils";
 
 export function App() {
- const [currentIncidents, setIncidents] = useState<Incident[]>(Incidents)
- const { currentFilter, displayIncidents, updateIncidentFilter } = useIncidentFilter(currentIncidents, 'all');
+
+   const initIncidentStore: Array<Incident> = [
+   {
+        id: 'indddddddd',
+        title: 'Melb Cup Incident1',
+        status: 'open'
+    },
+    {
+        id: 'ddsswwwwwww',
+        title: 'Cup day Incident2',
+        status: 'investigating'
+    },
+    {
+        id: 'ddddddssssss',
+        title: 'Runawya Bride',
+        status: 'resolved'
+    }
+
+  ];
+
+  const [currentFilter, setCurrentIncidentFilter] = useState<displayFilters>('all');
+  const [currentIncidents, setIncidents] = useState<Incident[]>(initIncidentStore);
+  const  totalNumberIncidents = currentIncidents.length;
+
+ 
+ 
+
+  function updateIncidentFilter (filterType: displayFilters) {
+    setCurrentIncidentFilter(filterType)
+   
+  }
+
 
  function handleAddIncident(title: string) {
-    const id = currentIncidents.length + 1;
-    setIncidents((previous => [
-      ...previous,
-      { id, title, status: 'open'}
-    ]))
+    const id = crypto.randomUUID();
+    setCurrentIncidentFilter('all');
+    setIncidents(addIncident({
+      id,
+      title,
+      status:'open'
+    }, currentIncidents));
 
  }
   
@@ -28,7 +60,7 @@ export function App() {
         <section aria-labelledby="incident-list-heading">
           <div className="list-header">
             <h2 id="incident-list-heading">Incident List</h2>
-            <span className="count-badge">{currentIncidents.length} incidents</span>
+            <span className="count-badge">{totalNumberIncidents} incidents</span>
           </div>
           <div className="filter-buttons">
              <FilterButton
@@ -43,7 +75,7 @@ export function App() {
              /> 
           </div>
 
-          <IncidentList Incidents={displayIncidents} />
+          <IncidentList Incidents={applyDisplayFilter(currentIncidents, currentFilter)} />
         </section>
       </main>
     </div>
