@@ -27,18 +27,7 @@ export default function AddNewIncident({ onAddIncident} : AddNewIncidentProps) {
             setFormErrors(formattedErrors);
             return;
         }
-        
-        
-        /*const title = typeof rawTitle === "string" ? rawTitle.trim() : "";
-        if (!title) {
-            setFormErrors((previous) => ({
-                ...previous,
-                title: true
-
-            }));
-            return; 
-        } */
-
+       
         onAddIncident(result.data.title);
         setFormErrors([]);
         form.reset();
@@ -63,10 +52,9 @@ export default function AddNewIncident({ onAddIncident} : AddNewIncidentProps) {
             type="text"
             className="add-incident-input"
             placeholder="e.g. Printer offline"
-            required
             aria-invalid={Boolean(titleError)}
             aria-describedby={titleError ? "incident-title-error" : undefined}
-            onFocus={() => handleTitleFocus()}
+            onChange={handleTitleFocus}
             />
             {titleError && (
             <p id="incident-title-error" className="add-incident-error" role="alert">
