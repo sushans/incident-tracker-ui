@@ -1,15 +1,13 @@
 import './AddNewIncident.css';
 import { useState, type SyntheticEvent } from "react";
+import { AddNewFormValidationSchema } from './AddNewFormValidationSchema';
 
 type AddNewIncidentProps = {
   onAddIncident: (title: string) => void;
 };
 
 export default function AddNewIncident({ onAddIncident} : AddNewIncidentProps) {
-    const [formErrors, setFormErrors] = useState({
-        title: false
-
-    });
+    const [formErrors, setFormErrors] = useState<Record<string, string>[]>([]);
 
 
     function handleSubmission(event: SyntheticEvent<HTMLFormElement>) {
@@ -17,37 +15,48 @@ export default function AddNewIncident({ onAddIncident} : AddNewIncidentProps) {
         const form = event.currentTarget;
         const formData = new FormData(form);
         const rawTitle = formData.get("title");
-        const title = typeof rawTitle === "string" ? rawTitle.trim() : "";
+
+        const result = AddNewFormValidationSchema.safeParse({
+            title : rawTitle
+        });
+
+        if (!result.success) {
+            const formattedErrors = result.error.issues.map((issue) => ({
+                [String(issue.path[0] ?? "form")]: issue.message,
+            }));
+            setFormErrors(formattedErrors);
+            return;
+        }
+        
+        
+        /*const title = typeof rawTitle === "string" ? rawTitle.trim() : "";
         if (!title) {
             setFormErrors((previous) => ({
                 ...previous,
                 title: true
 
             }));
-            return;
-        } 
+            return; 
+        } */
 
-        onAddIncident(title);
-        setFormErrors({ title: false });
+        onAddIncident(result.data.title);
+        setFormErrors([]);
         form.reset();
       
     }
 
-    function handleTitleFocus(element: string) {
-        setFormErrors((previous) => ({
-            ...previous,
-            [element]: false
-
-        }))
+    function handleTitleFocus() {
+        setFormErrors([])
 
     }
     
-
+    const titleError = formErrors.find((err) => "title" in err)?.title;
     return (
         <section className="new-incident-card" aria-labelledby="new-incident-heading">
         <h2 id="new-incident-heading" className="new-incident-title">New Incident</h2>
         <form className="add-incident-form" onSubmit={handleSubmission}>
             <label htmlFor="incident-title" className="add-incident-label">Incident title</label>
+           
             <input
             id="incident-title"
             name="title"
@@ -55,13 +64,13 @@ export default function AddNewIncident({ onAddIncident} : AddNewIncidentProps) {
             className="add-incident-input"
             placeholder="e.g. Printer offline"
             required
-            aria-invalid={formErrors.title}
-            aria-describedby={formErrors.title ? "incident-title-error" : undefined}
-            onFocus={() => handleTitleFocus('title')}
+            aria-invalid={Boolean(titleError)}
+            aria-describedby={titleError ? "incident-title-error" : undefined}
+            onFocus={() => handleTitleFocus()}
             />
-            {formErrors.title && (
+            {titleError && (
             <p id="incident-title-error" className="add-incident-error" role="alert">
-                Enter an incident title
+                {titleError}
             </p>
             )}
             <button type="submit" className="add-incident-btn">Add incident</button>
